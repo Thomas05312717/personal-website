@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dino AI 登录注册转化看板</title>
+    <style>
+      :root {
+        --bg: #090d12;
+        --bg-soft: rgba(15, 20, 28, 0.9);
+        --bg-elevated: rgba(21, 28, 38, 0.92);
+        --bg-muted: rgba(255, 255, 255, 0.04);
+        --border: rgba(255, 255, 255, 0.08);
+        --border-strong: rgba(255, 255, 255, 0.14);
+        --text: #ecf1f8;
+        --muted: #93a1b4;
+        --dim: #6f7b8d;
+        --accent: #68a7ff;
+        --accent-soft: rgba(104, 167, 255, 0.18);
+        --success: #35d07f;
+        --success-soft: rgba(53, 208, 127, 0.18);
+        --warning: #ffbf5f;
+        --warning-soft: rgba(255, 191, 95, 0.16);
+        --danger: #ff6b88;
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+        --radius-xl: 24px;
+        --radius-lg: 18px;
+        --radius-md: 14px;
+        --radius-sm: 10px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background:
+          radial-gradient(circle at 10% 0%, rgba(104, 167, 255, 0.12), transparent 28%),
+          radial-gradient(circle at 90% 10%, rgba(53, 208, 127, 0.12), transparent 24%),
+          radial-gradient(circle at 50% 100%, rgba(255, 191, 95, 0.08), transparent 24%),
+          var(--bg);
+        color: var(--text);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+      }
+
+      .shell {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 32px 24px 48px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.7fr);
+        gap: 18px;
+        align-items: stretch;
+        margin-bottom: 18px;
+      }
+
+      .panel {
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-main,
+      .hero-side {
+        padding: 24px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: var(--bg-muted);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px;
+        letter-spacing: 0.03em;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        margin-top: 14px;
+        font-size: 36px;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+      }
+
+      h2 {
+        font-size: 24px;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+
+      .hero-main p {
+        margin-top: 12px;
+        color: var(--muted);
+        line-height: 1.7;
+        max-width: 820px;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 30px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      .chip.accent {
+        border-color: rgba(104, 167, 255, 0.32);
+        background: var(--accent-soft);
+        color: #d7e7ff;
+      }
+
+      .chip.success {
+        border-color: rgba(53, 208, 127, 0.35);
+        background: var(--success-soft);
+        color: #d9ffe9;
+      }
+
+      .chip.warning {
+        border-color: rgba(255, 191, 95, 0.35);
+        background: var(--warning-soft);
+        color: #ffe7bb;
+      }
+
+      .hero-side {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background:
+          linear-gradient(180deg, rgba(104, 167, 255, 0.1), transparent 40%),
+          var(--bg-elevated);
+        border-color: rgba(104, 167, 255, 0.22);
+      }
+
+      .hero-side .label {
+        color: #d7e7ff;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .hero-side .value {
+        margin-top: 12px;
+        font-size: 40px;
+        line-height: 1;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .hero-side .desc {
+        margin-top: 12px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .grid-kpis {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+
+      .kpi {
+        padding: 18px;
+        border-radius: var(--radius-lg);
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .kpi .number {
+        font-size: 30px;
+        line-height: 1;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .kpi .title {
+        margin-top: 8px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .kpi .sub {
+        margin-top: 6px;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      .tone-info .number {
+        color: var(--accent);
+      }
+
+      .tone-success .number {
+        color: var(--success);
+      }
+
+      .sections {
+        display: grid;
+        gap: 18px;
+      }
+
+      .compare-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.95fr);
+        gap: 18px;
+      }
+
+      .section-card {
+        padding: 22px;
+        border-radius: var(--radius-xl);
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+
+      .section-head p {
+        margin-top: 8px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .legend {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .legend i {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        display: inline-block;
+      }
+
+      .legend .before {
+        background: rgba(255, 255, 255, 0.46);
+      }
+
+      .legend .a {
+        background: var(--accent);
+      }
+
+      .legend .b {
+        background: var(--success);
+      }
+
+      .bar-chart-wrap {
+        padding: 8px 0 0;
+      }
+
+      .bar-chart-wrap svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .bar-chart-svg .bar-anim {
+        transform-box: fill-box;
+        transform-origin: center bottom;
+        transform: scaleY(0.04);
+        opacity: 0.52;
+      }
+
+      .bar-chart-svg.play .bar-anim {
+        animation: barGrow 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation-delay: calc(var(--group-index) * 140ms + var(--series-index) * 80ms);
+      }
+
+      .bar-chart-svg .bar-value-label,
+      .bar-chart-svg .bar-category-label {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      .bar-chart-svg.play .bar-value-label,
+      .bar-chart-svg.play .bar-category-label {
+        animation: fadeRise 520ms ease forwards;
+      }
+
+      .bar-chart-svg.play .bar-value-label {
+        animation-delay: calc(var(--group-index) * 140ms + var(--series-index) * 80ms + 460ms);
+      }
+
+      .bar-chart-svg.play .bar-category-label {
+        animation-delay: calc(var(--group-index) * 140ms + 220ms);
+      }
+
+      .caption {
+        margin-top: 10px;
+        color: var(--dim);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .quick-insights {
+        display: grid;
+        gap: 12px;
+        margin-top: 4px;
+      }
+
+      .insight {
+        padding: 14px;
+        border-radius: var(--radius-md);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+      }
+
+      .insight .title {
+        display: inline-flex;
+        align-items: center;
+        min-height: 26px;
+        padding: 0 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .insight p {
+        margin-top: 10px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .insight.success .title {
+        background: var(--success-soft);
+        border: 1px solid rgba(53, 208, 127, 0.35);
+        color: #d9ffe9;
+      }
+
+      .insight.info .title {
+        background: var(--accent-soft);
+        border: 1px solid rgba(104, 167, 255, 0.34);
+        color: #d7e7ff;
+      }
+
+      .insight.warning .title {
+        background: var(--warning-soft);
+        border: 1px solid rgba(255, 191, 95, 0.35);
+        color: #ffe7bb;
+      }
+
+      .highlight-rule {
+        padding: 16px 18px;
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .best-strip {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .best-item {
+        padding: 14px;
+        border-radius: var(--radius-md);
+        background: rgba(53, 208, 127, 0.09);
+        border: 1px solid rgba(53, 208, 127, 0.24);
+      }
+
+      .best-item .step {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .best-item .best-version {
+        margin-top: 8px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .best-item .best-rate {
+        margin-top: 4px;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--success);
+      }
+
+      .funnels {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .funnel-card {
+        padding: 20px;
+        border-radius: var(--radius-xl);
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      .funnel-card.best {
+        border-color: rgba(53, 208, 127, 0.35);
+        background:
+          linear-gradient(180deg, rgba(53, 208, 127, 0.08), transparent 26%),
+          var(--bg-soft);
+      }
+
+      .funnel-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .funnel-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .meta-pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        padding: 0 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .meta-pill.info {
+        border-color: rgba(104, 167, 255, 0.28);
+        color: #d7e7ff;
+        background: var(--accent-soft);
+      }
+
+      .meta-pill.success {
+        border-color: rgba(53, 208, 127, 0.35);
+        color: #d9ffe9;
+        background: var(--success-soft);
+      }
+
+      .meta-pill.warning {
+        border-color: rgba(255, 191, 95, 0.35);
+        color: #ffe7bb;
+        background: var(--warning-soft);
+      }
+
+      .funnel-steps {
+        display: grid;
+        gap: 8px;
+      }
+
+      .funnel-step {
+        --step-order: 0;
+      }
+
+      .funnel-stage {
+        display: flex;
+        justify-content: center;
+      }
+
+      .stage-shape {
+        position: relative;
+        min-width: 180px;
+        padding: 13px 16px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        clip-path: polygon(7% 0, 93% 0, 100% 100%, 0 100%);
+      }
+
+      .stage-shape::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+        opacity: 0;
+        transform: translateX(-48%);
+        pointer-events: none;
+      }
+
+      .stage-shape.success {
+        background: rgba(53, 208, 127, 0.13);
+        border-color: rgba(53, 208, 127, 0.34);
+      }
+
+      .stage-shape.info {
+        background: rgba(104, 167, 255, 0.12);
+        border-color: rgba(104, 167, 255, 0.3);
+      }
+
+      .stage-content {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .stage-left {
+        min-width: 0;
+      }
+
+      .stage-index {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .stage-label {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 12px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .stage-value {
+        text-align: right;
+      }
+
+      .stage-count {
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .stage-rate {
+        margin-top: 4px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .connector {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        min-height: 34px;
+      }
+
+      .connector::before,
+      .connector::after {
+        content: "";
+        width: 1px;
+        height: 12px;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .rate-badge {
+        display: inline-flex;
+        align-items: center;
+        min-height: 24px;
+        padding: 0 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        border: 1px solid var(--border);
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .rate-badge.info {
+        background: var(--accent-soft);
+        border-color: rgba(104, 167, 255, 0.3);
+        color: #d7e7ff;
+      }
+
+      .rate-badge.success {
+        background: var(--success-soft);
+        border-color: rgba(53, 208, 127, 0.35);
+        color: #d9ffe9;
+      }
+
+      .funnel-card[data-animate="funnel"] .funnel-head {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      .funnel-card[data-animate="funnel"] .stage-shape {
+        opacity: 0;
+        transform: translateY(14px) scaleX(0.72);
+        transform-origin: center top;
+      }
+
+      .funnel-card[data-animate="funnel"] .connector {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.94);
+      }
+
+      .funnel-card.is-visible .funnel-head {
+        animation: fadeRise 520ms ease forwards;
+        animation-delay: calc(var(--funnel-order) * 120ms);
+      }
+
+      .funnel-card.is-visible .funnel-step .stage-shape {
+        animation: funnelGrow 760ms cubic-bezier(0.2, 1, 0.25, 1) forwards;
+        animation-delay: calc(var(--funnel-order) * 140ms + var(--step-order) * 120ms + 100ms);
+      }
+
+      .funnel-card.is-visible .funnel-step .stage-shape::after {
+        animation: sheenMove 680ms ease forwards;
+        animation-delay: calc(var(--funnel-order) * 140ms + var(--step-order) * 120ms + 320ms);
+      }
+
+      .funnel-card.is-visible .funnel-step .connector {
+        animation: connectorRise 520ms ease forwards;
+        animation-delay: calc(var(--funnel-order) * 140ms + var(--step-order) * 120ms + 420ms);
+      }
+
+      .analysis-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .benchmark-note {
+        padding: 16px 18px;
+        border-radius: var(--radius-lg);
+        background: rgba(104, 167, 255, 0.08);
+        border: 1px solid rgba(104, 167, 255, 0.2);
+      }
+
+      .benchmark-note p {
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .benchmark-note strong {
+        color: var(--text);
+      }
+
+      .benchmark-note a {
+        color: #d7e7ff;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(215, 231, 255, 0.28);
+      }
+
+      .benchmark-table-wrap {
+        overflow-x: auto;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .benchmark-table {
+        width: 100%;
+        min-width: 980px;
+        border-collapse: collapse;
+      }
+
+      .benchmark-table th,
+      .benchmark-table td {
+        padding: 14px 16px;
+        text-align: left;
+        vertical-align: top;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .benchmark-table thead th {
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--dim);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .benchmark-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .metric-main {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .metric-sub {
+        margin-top: 4px;
+        font-size: 12px;
+        line-height: 1.6;
+        color: var(--dim);
+      }
+
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        padding: 0 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid var(--border);
+      }
+
+      .status-pill.success {
+        background: var(--success-soft);
+        border-color: rgba(53, 208, 127, 0.35);
+        color: #d9ffe9;
+      }
+
+      .status-pill.info {
+        background: var(--accent-soft);
+        border-color: rgba(104, 167, 255, 0.32);
+        color: #d7e7ff;
+      }
+
+      .status-pill.warning {
+        background: var(--warning-soft);
+        border-color: rgba(255, 191, 95, 0.35);
+        color: #ffe7bb;
+      }
+
+      .chain-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .chain-card {
+        padding: 18px;
+        border-radius: var(--radius-lg);
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
+      }
+
+      .chain-card.success {
+        background: rgba(53, 208, 127, 0.07);
+        border-color: rgba(53, 208, 127, 0.22);
+      }
+
+      .chain-card.info {
+        background: rgba(104, 167, 255, 0.07);
+        border-color: rgba(104, 167, 255, 0.22);
+      }
+
+      .chain-card.warning {
+        background: rgba(255, 191, 95, 0.06);
+        border-color: rgba(255, 191, 95, 0.22);
+      }
+
+      .chain-card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+
+      .chain-card-title {
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .metric-row {
+        display: flex;
+        align-items: flex-end;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+
+      .chain-metric {
+        font-size: 30px;
+        line-height: 1;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .chain-metric.success {
+        color: var(--success);
+      }
+
+      .chain-metric.info {
+        color: var(--accent);
+      }
+
+      .chain-metric.warning {
+        color: var(--warning);
+      }
+
+      .chain-benchmark-label {
+        font-size: 12px;
+        color: var(--dim);
+      }
+
+      .chain-benchmark-value {
+        margin-top: 4px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .chain-card-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      .chain-card p {
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .footer-note {
+        margin-top: 18px;
+        padding: 16px 18px;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(255, 191, 95, 0.28);
+        background: rgba(255, 191, 95, 0.08);
+        color: #ffe7bb;
+        line-height: 1.7;
+      }
+
+      @keyframes barGrow {
+        0% {
+          transform: scaleY(0.04);
+          opacity: 0.42;
+        }
+        70% {
+          opacity: 1;
+        }
+        100% {
+          transform: scaleY(1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeRise {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes funnelGrow {
+        0% {
+          opacity: 0;
+          transform: translateY(14px) scaleX(0.72);
+        }
+        60% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) scaleX(1);
+        }
+      }
+
+      @keyframes connectorRise {
+        from {
+          opacity: 0;
+          transform: translateY(-8px) scale(0.94);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes sheenMove {
+        0% {
+          opacity: 0;
+          transform: translateX(-48%);
+        }
+        20% {
+          opacity: 0.9;
+        }
+        100% {
+          opacity: 0;
+          transform: translateX(52%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bar-chart-svg .bar-anim,
+        .bar-chart-svg .bar-value-label,
+        .bar-chart-svg .bar-category-label,
+        .funnel-card[data-animate="funnel"] .funnel-head,
+        .funnel-card[data-animate="funnel"] .stage-shape,
+        .funnel-card[data-animate="funnel"] .connector {
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+
+        .funnel-card.is-visible .funnel-step .stage-shape::after {
+          animation: none !important;
+          opacity: 0 !important;
+        }
+      }
+
+      @media (max-width: 1180px) {
+        .hero,
+        .compare-grid,
+        .funnels,
+        .chain-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .grid-kpis {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .best-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 720px) {
+        .shell {
+          padding: 20px 14px 34px;
+        }
+
+        .grid-kpis,
+        .best-strip {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 30px;
+        }
+
+        .hero-main,
+        .hero-side,
+        .section-card,
+        .funnel-card {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <section class="hero">
+        <div class="panel hero-main">
+          <div class="eyebrow">Dino AI · 登录注册流程数据看板</div>
+          <h1>三个版本漏斗对比</h1>
+          <p>
+            Dino AI 三个版本登录注册流程对比
+          </p>
+          <div class="hero-meta">
+            <span class="chip accent">时间范围: 5.27-5.31 / 6.1-6.5</span>
+            <span class="chip">维度: 节点人数 + 单步转化率</span>
+            <span class="chip success">重点: 高转化节点已高亮</span>
+          </div>
+        </div>
+
+        <div class="panel hero-side" id="heroSide"></div>
+      </section>
+
+      <section class="grid-kpis" id="kpiGrid"></section>
+
+      <section class="sections">
+        <div class="compare-grid">
+          <div class="section-card">
+            <div class="section-head">
+              <div>
+                <h2>节点转化率对比</h2>
+                <p>横轴为漏斗步骤，纵轴为单步转化率 (%)，用于直观看出每个版本在哪一步更强。</p>
+              </div>
+              <div class="legend">
+                <span><i class="before"></i>之前版</span>
+                <span><i class="a"></i>A版</span>
+                <span><i class="b"></i>B版</span>
+              </div>
+            </div>
+            <div class="bar-chart-wrap" id="barChart"></div>
+            <div class="caption">Source: Dino AI 登录注册漏斗数据 · 图表口径: 从上一步到当前节点的单步转化率</div>
+            <div class="best-strip" id="bestStrip"></div>
+          </div>
+
+          <div class="section-card">
+            <div class="section-head">
+              <div>
+                <h2>结论速览</h2>
+                <p>先看全局，再决定后续迭代方向。</p>
+              </div>
+              <span class="chip success">B版领先</span>
+            </div>
+            <div class="quick-insights">
+              <div class="insight success">
+                <div class="title">5/5 节点第一</div>
+                <p>B版在 5 个可比节点全部拿到最高单步转化率，整体漏斗最紧，最终收口也最强。</p>
+              </div>
+              <div class="insight info">
+                <div class="title">A版前半段改善明显</div>
+                <p>A版显著拉升了“进入页 → 点注册”和“点注册 → 成功注册”，但“成功注册 → 留资完成”出现新的摩擦。</p>
+              </div>
+              <div class="insight warning">
+                <div class="title">之前版首尾损耗偏大</div>
+                <p>之前版在注册成功和最终订阅点击两处失血最明显，中段虽然顺，但没能把优势传导到终点。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="highlight-rule">
+          <strong>高亮规则:</strong>
+          绿色表示当前步骤最佳或达到 90% 以上的高转化节点；蓝色表示流程较顺畅；灰色表示仍有优化空间。
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2>三版本漏斗图</h2>
+              <p>漏斗横向宽度表示该节点人数相对于进入页的比例，纵向保留完整路径，便于同时看规模和流失。</p>
+            </div>
+          </div>
+          <div class="funnels" id="funnels"></div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <h2>B版链路分析与海外参考基线</h2>
+              <p>只看 B 版，用海外教育 / 语言学习订阅 App 的参考区间判断哪些链路已经合格，哪些仍有提升空间。</p>
+            </div>
+          </div>
+          <div class="analysis-grid" id="analysisGrid"></div>
+          <div class="footer-note">
+            提醒: 海外少儿英语 App 很少公开披露与本页完全同口径的逐节点数据，所以这里采用“海外教育 / 语言学习订阅 App + mobile onboarding”组合参考。B版当前进入页样本量为 897，也建议继续观察放量后的稳定性。
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const versions = [
+        {
+          id: "before",
+          label: "之前版",
+          window: "5.27-5.31",
+          stages: [
+            { label: "进入登录注册页", short: "进入页", count: 3280 },
+            { label: "点击注册按钮", short: "点注册", count: 1749, rate: 53.32 },
+            { label: "成功注册", short: "成功注册", count: 707, rate: 40.42 },
+            { label: "留资完成", short: "留资完成", count: 664, rate: 93.92 },
+            { label: "三天免费曝光", short: "免费曝光", count: 660, rate: 99.4 },
+            { label: "点击订阅按钮", short: "点订阅", count: 232, rate: 35.15 }
+          ]
+        },
+        {
+          id: "a",
+          label: "A版",
+          window: "6.1-6.5",
+          stages: [
+            { label: "进入登录注册页", short: "进入页", count: 2031 },
+            { label: "点击注册按钮", short: "点注册", count: 1216, rate: 59.87 },
+            { label: "成功注册", short: "成功注册", count: 812, rate: 66.78 },
+            { label: "留资完成", short: "留资完成", count: 614, rate: 75.62 },
+            { label: "三天免费曝光", short: "免费曝光", count: 611, rate: 99.51 },
+            { label: "点击订阅按钮", short: "点订阅", count: 344, rate: 56.3 }
+          ]
+        },
+        {
+          id: "b",
+          label: "B版",
+          window: "6.1-6.5",
+          stages: [
+            { label: "进入登录注册页", short: "进入页", count: 897 },
+            { label: "点击注册按钮", short: "点注册", count: 670, rate: 74.69 },
+            { label: "成功注册", short: "成功注册", count: 473, rate: 70.6 },
+            { label: "留资完成", short: "留资完成", count: 449, rate: 94.93 },
+            { label: "三天免费曝光", short: "免费曝光", count: 448, rate: 99.78 },
+            { label: "点击订阅按钮", short: "点订阅", count: 270, rate: 60.27 }
+          ]
+        }
+      ];
+
+      const benchmarkSources = {
+        revenuecat: "https://www.revenuecat.com/state-of-subscription-apps-2026-education/",
+        adaptyEducation: "https://adapty.io/blog/education-app-subscription-benchmarks/",
+        emerge: "https://medium.com/emerge-edtech-insights/the-essential-guide-to-b2c-edtech-free-trials-3a7e2108f713",
+        linkrunner: "https://linkrunner.io/blog/top-10-mobile-app-onboarding-metrics-that-predict-long-term-retention",
+        snoopr: "https://snoopr.co/blog/how-long-should-mobile-app-onboarding-be-screens-time-and-completion-data",
+        rocketship: "https://www.rocketshiphq.com/adapty-subscription-app-benchmark-2025-summary/"
+      };
+
+      const bVersion = versions.find((version) => version.id === "b");
+
+      const bChainDiagnostics = [
+        {
+          step: "进入页 → 点注册",
+          rate: bVersion.stages[1].rate,
+          benchmark: "60% - 75%",
+          comparable: "高意图注册页 CTA 点击 / 短引导点击",
+          note: "参考 mobile onboarding 短流程点击与完成区间",
+          status: "优秀",
+          tone: "success",
+          tag: "首屏引导强",
+          comment:
+            "B版达到 74.69%，已经接近高意图注册页的优秀上沿。说明首屏利益点、按钮文案和页面结构足以把用户快速推进到注册动作。"
+        },
+        {
+          step: "点注册 → 成功注册",
+          rate: bVersion.stages[2].rate,
+          benchmark: "60% - 80%",
+          comparable: "订阅 / 必注册 App 的账号创建完成率",
+          note: "Linkrunner 对 subscription-required app 的常见区间",
+          status: "合格",
+          tone: "info",
+          tag: "注册可再压缩",
+          comment:
+            "70.60% 已处在海外订阅类 App 的健康区间内，但还没到极顺滑水平。如果继续压缩字段、强化 Apple/Google 一键登录，仍有空间再抬。"
+        },
+        {
+          step: "成功注册 → 留资完成",
+          rate: bVersion.stages[3].rate,
+          benchmark: "60% - 80%",
+          comparable: "资料 / 偏好填写完成率",
+          note: "Profile / preference completion 常见健康区间",
+          status: "优秀",
+          tone: "success",
+          tag: "承接顺滑",
+          comment:
+            "94.93% 明显高于常见 profile completion 健康线，说明 B版在注册后没有让用户感到额外负担，资料填写和偏好收集的阻力非常小。"
+        },
+        {
+          step: "留资完成 → 免费曝光",
+          rate: bVersion.stages[4].rate,
+          benchmark: "90%+",
+          comparable: "价值承接 / 试用入口顺滑度",
+          note: "教育订阅产品常用的内部健康经验线",
+          status: "优秀",
+          tone: "success",
+          tag: "零损衔接",
+          comment:
+            "99.78% 说明用户在完成留资后几乎没有流失，免费体验被无缝承接。这个节点已经不是优化重点，更应该把它当作后续订阅转化的稳定起点。"
+        },
+        {
+          step: "免费曝光 → 点订阅",
+          rate: bVersion.stages[5].rate,
+          benchmark: "60%+",
+          comparable: "Value moment 后的试用 / 订阅意向启动",
+          note: "参考 education trial benchmark 与 first-value paywall timing",
+          status: "合格",
+          tone: "info",
+          tag: "刚过合格线",
+          comment:
+            "60.27% 已经跨过参考合格线，也明显优于之前版和 A版；但它仍然属于临界达标，末端 CTA、价格呈现和信任说明还有继续抬升空间。"
+        }
+      ];
+
+      const colors = {
+        before: "rgba(255,255,255,0.44)",
+        a: "#68a7ff",
+        b: "#35d07f"
+      };
+
+      const shortStepLabels = ["进入→注册", "注册→成功", "成功→留资", "留资→曝光", "曝光→订阅"];
+      const fullStepLabels = [
+        "进入登录注册页 → 点击注册按钮",
+        "点击注册按钮 → 成功注册",
+        "成功注册 → 留资完成",
+        "留资完成 → 三天免费曝光",
+        "三天免费曝光 → 点击订阅按钮"
+      ];
+
+      const bestRatesByStage = versions[0].stages.map((_, stageIndex) => {
+        if (stageIndex === 0) return 0;
+        return Math.max(...versions.map((version) => version.stages[stageIndex].rate || 0));
+      });
+
+      function formatNumber(value) {
+        return new Intl.NumberFormat("en-US").format(value);
+      }
+
+      function formatRate(value) {
+        return `${value.toFixed(2)}%`;
+      }
+
+      function overallRate(version) {
+        return (version.stages[version.stages.length - 1].count / version.stages[0].count) * 100;
+      }
+
+      function biggestLoss(version) {
+        return version.stages.slice(1).reduce((worst, stage) => {
+          if (!worst || stage.rate < worst.rate) return stage;
+          return worst;
+        }, null);
+      }
+
+      function highlightInfo(stageIndex, rate) {
+        if (!stageIndex || typeof rate !== "number") {
+          return { className: "", label: "" };
+        }
+
+        const isBest = Math.abs(rate - bestRatesByStage[stageIndex]) < 0.01;
+        if (isBest) {
+          return { className: "success", label: "最佳" };
+        }
+        if (rate >= 90) {
+          return { className: "success", label: "高转化" };
+        }
+        if (rate >= 70) {
+          return { className: "info", label: "顺畅" };
+        }
+        return { className: "", label: "" };
+      }
+
+      function renderHero() {
+        const before = overallRate(versions[0]);
+        const a = overallRate(versions[1]);
+        const b = overallRate(versions[2]);
+        const lift = b / before;
+        const bestCount = versions[2].stages
+          .slice(1)
+          .filter((stage, index) => Math.abs(stage.rate - bestRatesByStage[index + 1]) < 0.01).length;
+
+        document.getElementById("heroSide").innerHTML = `
+          <div>
+            <div class="label">Best Performing Version</div>
+            <div class="value">B版 ${formatRate(b)}</div>
+            <div class="desc">整体端到端转化最高，较之前版提升 ${lift.toFixed(2)}x，并且拿下 ${bestCount}/5 个可比节点第一。</div>
+          </div>
+          <div class="hero-meta">
+            <span class="chip success">最终收口最强</span>
+            <span class="chip accent">订阅点击率最高</span>
+          </div>
+        `;
+      }
+
+      function renderKpis() {
+        const before = overallRate(versions[0]);
+        const a = overallRate(versions[1]);
+        const b = overallRate(versions[2]);
+        const lift = b / before;
+
+        const items = [
+          {
+            number: formatRate(before),
+            title: "之前版整体转化",
+            sub: "入口量最大，但最终收口偏弱",
+            tone: ""
+          },
+          {
+            number: formatRate(a),
+            title: "A版整体转化",
+            sub: "前半段明显抬升，中段仍有摩擦",
+            tone: "tone-info"
+          },
+          {
+            number: formatRate(b),
+            title: "B版整体转化",
+            sub: "从点注册到点订阅持续领先",
+            tone: "tone-success"
+          },
+          {
+            number: `${lift.toFixed(2)}x`,
+            title: "B版较之前版提升",
+            sub: "按整体端到端转化计算",
+            tone: "tone-success"
+          }
+        ];
+
+        document.getElementById("kpiGrid").innerHTML = items
+          .map(
+            (item) => `
+            <div class="kpi ${item.tone}">
+              <div class="number">${item.number}</div>
+              <div class="title">${item.title}</div>
+              <div class="sub">${item.sub}</div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      function renderBarChart() {
+        const width = 940;
+        const height = 360;
+        const left = 68;
+        const right = 22;
+        const top = 22;
+        const bottom = 70;
+        const plotWidth = width - left - right;
+        const plotHeight = height - top - bottom;
+        const categories = shortStepLabels;
+        const groups = categories.length;
+        const groupWidth = plotWidth / groups;
+        const barWidth = Math.min(34, groupWidth / 4.8);
+        const maxValue = 100;
+        const axisTicks = [0, 20, 40, 60, 80, 100];
+
+        const bars = [];
+        const labels = [];
+        const axes = [];
+        const tickLabels = [];
+
+        axisTicks.forEach((tick) => {
+          const y = top + plotHeight - (tick / maxValue) * plotHeight;
+          axes.push(
+            `<line x1="${left}" y1="${y}" x2="${width - right}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-width="1" />`
+          );
+          tickLabels.push(
+            `<text x="${left - 12}" y="${y + 4}" text-anchor="end" font-size="12" fill="#6f7b8d">${tick}%</text>`
+          );
+        });
+
+        categories.forEach((category, index) => {
+          const center = left + groupWidth * index + groupWidth / 2;
+          labels.push(
+            `<text class="bar-category-label" style="--group-index:${index};" x="${center}" y="${height - 26}" text-anchor="middle" font-size="12" fill="#93a1b4">${category}</text>`
+          );
+
+          versions.forEach((version, versionIndex) => {
+            const value = version.stages[index + 1].rate;
+            const barHeight = (value / maxValue) * plotHeight;
+            const x = center - (barWidth * 1.8) / 2 + versionIndex * (barWidth + 6);
+            const y = top + plotHeight - barHeight;
+            const isBest = Math.abs(value - bestRatesByStage[index + 1]) < 0.01;
+            const stroke = isBest ? colors[version.id] : "rgba(255,255,255,0)";
+            const strokeWidth = isBest ? 2 : 0;
+
+            bars.push(`
+              <g class="bar-series" style="--group-index:${index}; --series-index:${versionIndex};">
+                <rect class="bar-anim" x="${x}" y="${y}" width="${barWidth}" height="${barHeight}" rx="8" fill="${colors[version.id]}" stroke="${stroke}" stroke-width="${strokeWidth}" />
+                <text class="bar-value-label" x="${x + barWidth / 2}" y="${y - 8}" text-anchor="middle" font-size="11" fill="${
+                  isBest ? "#d9ffe9" : "#b7c2d2"
+                }">${value.toFixed(1)}%</text>
+              </g>
+            `);
+          });
+        });
+
+        const svg = `
+          <svg class="bar-chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Dino AI 三个版本节点转化率对比柱状图">
+            <rect x="0" y="0" width="${width}" height="${height}" rx="20" fill="rgba(255,255,255,0.02)" />
+            ${axes.join("")}
+            <line x1="${left}" y1="${top + plotHeight}" x2="${width - right}" y2="${top + plotHeight}" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" />
+            ${tickLabels.join("")}
+            ${bars.join("")}
+            ${labels.join("")}
+            <text x="24" y="${top + plotHeight / 2}" text-anchor="middle" font-size="12" fill="#6f7b8d" transform="rotate(-90 24 ${top + plotHeight / 2})">单步转化率 (%)</text>
+          </svg>
+        `;
+
+        document.getElementById("barChart").innerHTML = svg;
+      }
+
+      function renderBestStrip() {
+        const bestItems = fullStepLabels.map((label, index) => {
+          const stageIndex = index + 1;
+          const winner = versions.reduce((best, version) => {
+            if (!best || version.stages[stageIndex].rate > best.stages[stageIndex].rate) return version;
+            return best;
+          }, null);
+          return {
+            step: label,
+            version: winner.label,
+            rate: winner.stages[stageIndex].rate
+          };
+        });
+
+        document.getElementById("bestStrip").innerHTML = bestItems
+          .map(
+            (item) => `
+            <div class="best-item">
+              <div class="step">${item.step}</div>
+              <div class="best-version">${item.version}</div>
+              <div class="best-rate">${formatRate(item.rate)}</div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      function renderFunnels() {
+        document.getElementById("funnels").innerHTML = versions
+          .map((version, versionIndex) => {
+            const overall = overallRate(version);
+            const loss = biggestLoss(version);
+            const maxCount = version.stages[0].count;
+
+            const stageHtml = version.stages
+              .map((stage, index) => {
+                const widthPercent = 38 + (stage.count / maxCount) * 62;
+                const highlight = highlightInfo(index, stage.rate);
+                const connector =
+                  index < version.stages.length - 1
+                    ? `
+                      <div class="connector">
+                        <span class="rate-badge ${highlightInfo(index + 1, version.stages[index + 1].rate).className}">
+                          ${formatRate(version.stages[index + 1].rate)}
+                          ${
+                            highlightInfo(index + 1, version.stages[index + 1].rate).label
+                              ? ` · ${highlightInfo(index + 1, version.stages[index + 1].rate).label}`
+                              : ""
+                          }
+                        </span>
+                      </div>
+                    `
+                    : "";
+
+                return `
+                  <div class="funnel-step" style="--step-order:${index};">
+                    <div class="funnel-stage">
+                      <div class="stage-shape ${highlight.className}" style="width:${widthPercent}%;">
+                        <div class="stage-content">
+                          <div class="stage-left">
+                            <div class="stage-index">${index + 1}. ${stage.short}</div>
+                            <div class="stage-label">${stage.label}</div>
+                          </div>
+                          <div class="stage-value">
+                            <div class="stage-count">${formatNumber(stage.count)}</div>
+                            <div class="stage-rate">${index === 0 ? "起点流量" : formatRate(stage.rate)}</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    ${connector}
+                  </div>
+                `;
+              })
+              .join("");
+
+            return `
+              <div class="funnel-card ${version.id === "b" ? "best" : ""}" data-animate="funnel" style="--funnel-order:${versionIndex};">
+                <div class="funnel-head">
+                  <div>
+                    <h3>${version.label} 漏斗</h3>
+                    <p class="caption" style="margin-top:6px;">${version.window}</p>
+                  </div>
+                  <div class="funnel-meta">
+                    <span class="meta-pill ${version.id === "b" ? "success" : version.id === "a" ? "info" : ""}">
+                      整体 ${formatRate(overall)}
+                    </span>
+                    <span class="meta-pill warning">最大流失 ${formatRate(loss.rate)}</span>
+                  </div>
+                </div>
+                <div class="funnel-steps">${stageHtml}</div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function initMotion() {
+        const barCharts = document.querySelectorAll(".bar-chart-svg");
+        const funnelCards = document.querySelectorAll('[data-animate="funnel"]');
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (reduceMotion || !("IntersectionObserver" in window)) {
+          barCharts.forEach((node) => node.classList.add("play"));
+          funnelCards.forEach((node) => node.classList.add("is-visible"));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+
+              if (entry.target.classList.contains("bar-chart-svg")) {
+                entry.target.classList.add("play");
+              }
+
+              if (entry.target.getAttribute("data-animate") === "funnel") {
+                entry.target.classList.add("is-visible");
+              }
+
+              observer.unobserve(entry.target);
+            });
+          },
+          {
+            threshold: 0.22,
+            rootMargin: "0px 0px -8% 0px"
+          }
+        );
+
+        barCharts.forEach((node) => observer.observe(node));
+        funnelCards.forEach((node) => observer.observe(node));
+      }
+
+      function renderAnalysis() {
+        const note = `
+          <div class="benchmark-note">
+            <p>
+              <strong>说明:</strong>
+              海外少儿英语 App 极少公开披露与本页完全同口径的 5 段链路数据，因此这里使用
+              “海外教育 / 语言学习订阅 App 公开 benchmark + mobile onboarding best practice”
+              作为方向性参考。前 3 个节点更偏注册与 onboarding，后 2 个节点更偏价值承接与订阅意向。
+            </p>
+            <p style="margin-top:10px;">
+              参考来源:
+              <a href="${benchmarkSources.revenuecat}" target="_blank" rel="noreferrer">RevenueCat 2026 Education</a>
+              ·
+              <a href="${benchmarkSources.adaptyEducation}" target="_blank" rel="noreferrer">Adapty Education</a>
+              ·
+              <a href="${benchmarkSources.emerge}" target="_blank" rel="noreferrer">Emerge B2C EdTech</a>
+              ·
+              <a href="${benchmarkSources.linkrunner}" target="_blank" rel="noreferrer">Linkrunner Onboarding</a>
+              ·
+              <a href="${benchmarkSources.snoopr}" target="_blank" rel="noreferrer">Snoopr Onboarding</a>
+              ·
+              <a href="${benchmarkSources.rocketship}" target="_blank" rel="noreferrer">Rocketship / Adapty paywall timing</a>
+            </p>
+          </div>
+        `;
+
+        const table = `
+          <div class="benchmark-table-wrap">
+            <table class="benchmark-table">
+              <thead>
+                <tr>
+                  <th>链路</th>
+                  <th>B版转化率</th>
+                  <th>海外参考基线</th>
+                  <th>判断</th>
+                  <th>结论</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${bChainDiagnostics
+                  .map(
+                    (item) => `
+                      <tr>
+                        <td>
+                          <div class="metric-main">${item.step}</div>
+                          <div class="metric-sub">${item.comparable}</div>
+                        </td>
+                        <td>
+                          <div class="metric-main">${formatRate(item.rate)}</div>
+                        </td>
+                        <td>
+                          <div class="metric-main">${item.benchmark}</div>
+                          <div class="metric-sub">${item.note}</div>
+                        </td>
+                        <td>
+                          <span class="status-pill ${item.tone}">${item.status}</span>
+                        </td>
+                        <td>
+                          <div class="metric-main">${item.tag}</div>
+                          <div class="metric-sub">${item.comment}</div>
+                        </td>
+                      </tr>
+                    `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        const cards = `
+          <div class="chain-grid">
+            ${bChainDiagnostics
+              .map(
+                (item) => `
+                  <div class="chain-card ${item.tone}">
+                    <div class="chain-card-head">
+                      <div class="chain-card-title">${item.step}</div>
+                      <span class="status-pill ${item.tone}">${item.status}</span>
+                    </div>
+                    <div class="metric-row">
+                      <div class="chain-metric ${item.tone}">${formatRate(item.rate)}</div>
+                      <div>
+                        <div class="chain-benchmark-label">海外参考基线</div>
+                        <div class="chain-benchmark-value">${item.benchmark}</div>
+                      </div>
+                    </div>
+                    <div class="chain-card-meta">
+                      <span class="chip">${item.comparable}</span>
+                      <span class="chip ${item.tone === "success" ? "success" : item.tone === "warning" ? "warning" : "accent"}">${item.tag}</span>
+                    </div>
+                    <p>${item.comment}</p>
+                  </div>
+                `
+              )
+              .join("")}
+          </div>
+        `;
+
+        document.getElementById("analysisGrid").innerHTML = note + table + cards;
+      }
+
+      renderHero();
+      renderKpis();
+      renderBarChart();
+      renderBestStrip();
+      renderFunnels();
+      renderAnalysis();
+      initMotion();
+    </script>
+  </body>
+</html>
